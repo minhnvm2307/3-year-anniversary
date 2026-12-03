@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2b171c">
+  <meta name="description" content="Một album kỷ niệm riêng tư.">
+  <title>Happy anniversary</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="unlock.css">
+  <script src="unlock-config.js" defer></script>
+  <script src="unlock.js" defer></script>
+</head>
+<body>
+  <div class="password-gate" id="password-gate">
+    <form id="password-form">
+      <h1>Happy <em>anniversary</em></h1>
+      <label for="album-password">Mật khẩu album</label>
+      <input type="password" id="album-password" required autocomplete="off">
+      <button type="submit" class="button button-pink">Mở album</button>
+      <p id="unlock-status" role="status"></p>
+    </form>
+  </div>
+  <main hidden class="story-flow" id="story-flow" aria-label="Những ngày có nhau">
+    <div class="hero-wrap story-scene" data-scene="intro">
+      <button class="edit-button" id="open-editor" type="button">Chỉnh album</button>
+      <section class="hero shell" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow light" id="dedication"><span></span> Dành cho hai đứa mình</p>
+          <h1 id="hero-title" tabindex="-1">Happy <br><em>anniversary</em></h1>
+          <p class="intro" id="intro">Một album kỷ niệm riêng tư.</p>
+          <p id="anniversary" class="anniversary" hidden></p>
+          <p class="album-media-status" id="album-media-status">Ảnh và phim minh họa</p>
+        </div>
+        <div class="album-stage" id="album-stage" aria-hidden="true">
+          <span class="sparkle sparkle-one" aria-hidden="true">✧</span>
+          <span class="sparkle sparkle-two" aria-hidden="true">✦</span>
+          <span class="sparkle sparkle-three" aria-hidden="true">✧</span>
+          <div class="polaroid cover-back" data-photo="2"><img alt=""><span class="cover-caption">Chuyến đi đầu tiên</span></div>
+          <div class="polaroid cover-side" data-photo="1"><img alt=""><span class="cover-caption">Buổi hẹn đầu</span></div>
+          <div class="polaroid cover-front" data-photo="0"><img alt=""><span class="cover-caption">Một ngày có nhau</span></div>
+          <span class="album-note" aria-hidden="true">Để mai này mình còn nhớ.</span>
+        </div>
+        <div class="inline-actions hero-actions">
+          <button class="button button-pink" id="open-story" type="button" data-story-next disabled>Mở album</button>
+        </div>
+      </section>
+    </div>
+    <section class="memories story-scene" id="ky-niem" data-scene="memories" aria-label="Kỷ niệm" hidden inert>
+      <div class="shell memories-layout">
+        <div class="memory-album">
+          <div class="timeline-window" id="timeline-window">
+            <ol class="timeline-steps" id="timeline-steps" aria-label="Tiến trình theo mốc thời gian"></ol>
+          </div>
+          <div class="memory-slider" id="memory-slider" aria-label="Trang kỷ niệm hiện tại"></div>
+        </div>
+      </div>
+    </section>
+    <section class="film story-scene" id="doan-phim" data-scene="film" aria-labelledby="film-title" hidden inert>
+      <div class="shell film-layout">
+        <div class="film-copy">
+          <p class="eyebrow light"><span></span> Đoạn phim</p>
+          <h2 id="film-title" tabindex="-1">Mình xem <em>lại nhé?</em></h2>
+        </div>
+        <div class="film-media">
+          <div class="film-screen">
+            <div class="film-frame" id="film-frame">
+              <video id="video" playsinline preload="metadata" aria-label="Đoạn phim kỷ niệm"></video>
+              <button type="button" class="play-circle" id="play-circle" aria-label="Phát đoạn phim"><span aria-hidden="true">▶</span></button>
+            </div>
+          </div>
+          <div id="clip-picker" class="clip-picker" role="group" aria-label="Chọn video" hidden></div>
+        </div>
+        <div class="film-actions">
+          <button class="button button-pink" type="button" data-story-next>Đến lá thư</button>
+        </div>
+      </div>
+    </section>
+      <section class="letter-section story-scene" id="la-thu" data-scene="letter" aria-labelledby="letter-title" hidden inert>
+        <div class="shell letter-layout">
+          <div class="letter-copy">
+            <p class="eyebrow"><span></span> Lá thư</p>
+            <h2 id="letter-title" tabindex="-1">Gửi người <em>thương.</em></h2>
+            <p>Một vài điều muốn nói trong ngày đặc biệt này.</p>
+            <div class="inline-actions">
+              <button type="button" class="button button-dark" id="open-letter">Mở lá thư <span aria-hidden="true">♡</span></button>
+              <button type="button" class="button button-outline" data-story-replay>Xem lại từ đầu</button>
+            </div>
+          </div>
+          <div class="envelope-scene" id="envelope-scene" aria-hidden="true">
+            <div class="envelope">
+              <div class="envelope-paper"><span>Gửi cậu,</span><i></i><i></i><i></i></div>
+              <div class="envelope-front"></div><div class="envelope-flap"></div><div class="wax">♡</div>
+            </div>
+          </div>
+        </div>
+      </section>
+  </main>
+  <dialog class="photo-dialog" id="photo-dialog" aria-labelledby="photo-caption">
+    <button class="dialog-close" type="button" data-close aria-label="Đóng">×</button>
+    <figure><img id="photo-large" alt=""><figcaption id="photo-caption"></figcaption></figure>
+  </dialog>
+  <dialog class="letter-dialog" id="letter-dialog" aria-labelledby="letter-dialog-title">
+    <button class="dialog-close" type="button" data-close aria-label="Đóng">×</button>
+    <p class="eyebrow"><span></span> Lá thư kỷ niệm</p><h2 id="letter-dialog-title">Gửi cậu,</h2>
+    <p id="letter-content"></p><p class="letter-signature" id="letter-signature">Thương nhiều. ♡</p>
+    <button type="button" class="button button-outline" data-story-replay>Xem lại từ đầu</button>
+  </dialog>
+  <dialog class="editor-dialog" id="editor" aria-labelledby="editor-title">
+    <button class="dialog-close" type="button" data-close aria-label="Đóng">×</button>
+    <h2 id="editor-title">Chỉnh album</h2>
+    <p>Bản chỉnh được lưu trong trình duyệt này. Dùng tệp album để chuyển bản chỉnh sang trình duyệt khác.</p>
+    <form id="album-form">
+      <div class="form-pair">
+        <label>Tên hoặc biệt danh của hai bạn<input name="names" maxlength="70" placeholder="Ví dụ: Minh & An"></label>
+        <label>Ngày bắt đầu yêu nhau<input name="date" type="date"></label>
+      </div>
+      <label>Lời mở đầu<textarea name="intro" rows="2" maxlength="280"></textarea></label>
+      <fieldset><legend>Mốc kỷ niệm</legend><div id="image-fields"></div><button type="button" class="text-action" id="add-photo">Thêm mốc kỷ niệm</button></fieldset>
+      <fieldset><legend>Đoạn phim</legend><label>Chọn video MP4 hoặc WebM<input name="movie" type="file" accept="video/mp4,video/webm" multiple></label><small id="editing-film"></small></fieldset>
+      <label>Nội dung lá thư<textarea name="letter" rows="5" maxlength="4000"></textarea></label>
+      <p id="form-status" class="form-status" role="status"></p>
+      <div class="editor-actions"><button type="submit" class="button button-dark">Lưu album</button><button type="button" class="text-action" id="export-album">Tải tệp album</button><label class="text-action import-label">Nhập tệp album<input id="import-album" type="file" accept=".json,application/json"></label></div>
+    </form>
+  </dialog>
+  <template id="memory-template">
+    <article class="memory-card" hidden inert>
+      <div class="memory-frame">
+        <button class="memory-image" type="button"><img loading="lazy" alt=""><span class="zoom-icon" aria-hidden="true">+</span></button>
+        <video class="memory-loop" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback hidden></video>
+      </div>
+      <div class="memory-caption">
+        <p class="eyebrow memory-count"></p>
+        <p class="memory-date"></p>
+        <h3 tabindex="-1"></h3>
+        <p class="memory-description"></p>
+        <div class="memory-media-picker" role="group" aria-label="Ảnh và clip trong mốc này" hidden></div>
+        <button class="button button-dark" type="button" data-story-next>Kỷ niệm tiếp theo</button>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

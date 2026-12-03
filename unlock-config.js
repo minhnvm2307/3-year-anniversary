@@ -1,0 +1,1 @@
+const albumKeySettings = {"salt":"0e5df73c11afd5b95c170cace10d2cd3","iterations":1000000,"parts":{"6e019c4de6f353c4eca7c8efd1064f33.bin":["6e019c4de6f353c4eca7c8efd1064f33-01.bin","6e019c4de6f353c4eca7c8efd1064f33-02.bin","6e019c4de6f353c4eca7c8efd1064f33-03.bin","6e019c4de6f353c4eca7c8efd1064f33-04.bin","6e019c4de6f353c4eca7c8efd1064f33-05.bin"]}};

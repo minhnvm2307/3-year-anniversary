@@ -1,0 +1,31 @@
+.password-gate {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: #f9e9df;
+  background: radial-gradient(ellipse at 50% 42%, #56303b, #26141a);
+}
+.password-gate[hidden], .story-flow[hidden] { display: none }
+.password-gate form {
+  display: grid;
+  gap: 14px;
+  inline-size: min(100%, 365px);
+}
+.password-gate h1 {
+  font: 400 clamp(2.4rem, 9vw, 4rem)/1.06 var(--serif);
+  margin: 0 0 12px;
+}
+.password-gate em { color: #f2b8ad }
+.password-gate input {
+  width: 100%;
+  min-height: 48px;
+  padding-inline: 12px;
+  border: 1px solid #9c717e;
+  border-radius: 6px;
+  color: #fff0e8;
+  background: #38202a;
+  font: inherit;
+}
+.password-gate button { justify-self: start }
+#unlock-status { min-height: 1.6em; font-size: .9rem; color: #fbc6ba }
